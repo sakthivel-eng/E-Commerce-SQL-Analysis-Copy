@@ -1,0 +1,321 @@
+CREATE DATABASE ecommerce_project;
+
+USE ecommerce_project;
+show databases;
+
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(100),
+    email VARCHAR(100),
+    phone VARCHAR(15),
+    city VARCHAR(50),
+    registration_date DATE
+);
+
+CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(100),
+    category VARCHAR(50),
+    brand VARCHAR(50),
+    price DECIMAL(10,2),
+    stock_quantity INT
+);
+
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    order_date DATE,
+    status VARCHAR(30),
+    payment_method VARCHAR(30),
+    shipping_city VARCHAR(50),
+    FOREIGN KEY (customer_id)
+        REFERENCES customers(customer_id)
+);
+
+CREATE TABLE order_items (
+    order_item_id INT PRIMARY KEY,
+    order_id INT,
+    product_id INT,
+    quantity INT,
+    unit_price DECIMAL(10,2),
+    discount DECIMAL(5,2),
+    FOREIGN KEY (order_id)
+        REFERENCES orders(order_id),
+    FOREIGN KEY (product_id)
+        REFERENCES products(product_id)
+);
+
+SHOW TABLES;
+
+INSERT INTO customers
+(customer_id, customer_name, email, phone, city, registration_date)
+VALUES
+(1, 'Arun Kumar', 'arun@gmail.com', '9876543210', 'Chennai', '2024-01-10'),
+(2, 'Priya Sharma', 'priya@gmail.com', '9876543211', 'Bangalore', '2024-01-15'),
+(3, 'Rahul Raj', 'rahul@gmail.com', '9876543212', 'Coimbatore', '2024-02-05'),
+(4, 'Sneha Reddy', 'sneha@gmail.com', '9876543213', 'Hyderabad', '2024-02-12'),
+(5, 'Vijay Kumar', 'vijay@gmail.com', '9876543214', 'Chennai', '2024-03-01'),
+(6, 'Divya S', 'divya@gmail.com', '9876543215', 'Madurai', '2024-03-15'),
+(7, 'Karthik M', 'karthik@gmail.com', '9876543216', 'Salem', '2024-04-10'),
+(8, 'Anitha R', 'anitha@gmail.com', '9876543217', 'Bangalore', '2024-04-20'),
+(9, 'Suresh B', 'suresh@gmail.com', '9876543218', 'Trichy', '2024-05-05'),
+(10, 'Meena P', 'meena@gmail.com', '9876543219', 'Chennai', '2024-05-18'),
+(11, 'Ajay Kumar', 'ajay@gmail.com', '9876543220', 'Hyderabad', '2024-06-01'),
+(12, 'Kavya R', 'kavya@gmail.com', '9876543221', 'Coimbatore', '2024-06-15'),
+(13, 'Manoj S', 'manoj@gmail.com', '9876543222', 'Madurai', '2024-07-02'),
+(14, 'Pooja N', 'pooja@gmail.com', '9876543223', 'Salem', '2024-07-15'),
+(15, 'Dinesh K', 'dinesh@gmail.com', '9876543224', 'Trichy', '2024-08-01'),
+(16, 'Harish R', 'harish@gmail.com', '9876543225', 'Chennai', '2024-08-12'),
+(17, 'Swathi M', 'swathi@gmail.com', '9876543226', 'Bangalore', '2024-09-05'),
+(18, 'Gokul P', 'gokul@gmail.com', '9876543227', 'Hyderabad', '2024-09-20'),
+(19, 'Nithya S', 'nithya@gmail.com', '9876543228', 'Coimbatore', '2024-10-10'),
+(20, 'Praveen K', 'praveen@gmail.com', '9876543229', 'Madurai', '2024-10-25');
+
+SELECT * FROM customers;
+
+SELECT COUNT(*) AS total_customers
+FROM customers;
+INSERT INTO customers
+(customer_id, customer_name, email, phone, city, registration_date)
+VALUES
+(21, 'Ramesh Kumar', 'ramesh@gmail.com', '9876543230', 'Chennai', '2024-11-05'),
+(22, 'Lakshmi S', 'lakshmi@gmail.com', '9876543231', 'Bangalore', '2024-11-12'),
+(23, 'Surya M', 'surya@gmail.com', '9876543232', 'Coimbatore', '2024-11-20'),
+(24, 'Deepa R', 'deepa@gmail.com', '9876543233', 'Hyderabad', '2024-12-01'),
+(25, 'Naveen K', 'naveen@gmail.com', '9876543234', 'Madurai', '2024-12-10'),
+(26, 'Ramya P', 'ramya@gmail.com', '9876543235', 'Salem', '2024-12-15'),
+(27, 'Bala S', 'bala@gmail.com', '9876543236', 'Trichy', '2024-12-20'),
+(28, 'Shalini M', 'shalini@gmail.com', '9876543237', 'Chennai', '2025-01-05'),
+(29, 'Vignesh R', 'vignesh@gmail.com', '9876543238', 'Bangalore', '2025-01-10'),
+(30, 'Monisha K', 'monisha@gmail.com', '9876543239', 'Coimbatore', '2025-01-15'),
+(31, 'Sanjay P', 'sanjay@gmail.com', '9876543240', 'Hyderabad', '2025-01-20'),
+(32, 'Keerthana S', 'keerthana@gmail.com', '9876543241', 'Madurai', '2025-02-01'),
+(33, 'Ashwin R', 'ashwin@gmail.com', '9876543242', 'Salem', '2025-02-05'),
+(34, 'Janani M', 'janani@gmail.com', '9876543243', 'Trichy', '2025-02-10'),
+(35, 'Kishore K', 'kishore@gmail.com', '9876543244', 'Chennai', '2025-02-15'),
+(36, 'Pavithra N', 'pavithra@gmail.com', '9876543245', 'Bangalore', '2025-02-20'),
+(37, 'Mohan S', 'mohan@gmail.com', '9876543246', 'Coimbatore', '2025-03-01'),
+(38, 'Sowmiya R', 'sowmiya@gmail.com', '9876543247', 'Hyderabad', '2025-03-05'),
+(39, 'Girish P', 'girish@gmail.com', '9876543248', 'Madurai', '2025-03-10'),
+(40, 'Abinaya K', 'abinaya@gmail.com', '9876543249', 'Salem', '2025-03-15');
+
+
+INSERT INTO products
+(product_id, product_name, category, brand, price, stock_quantity)
+VALUES
+(1, 'Laptop', 'Electronics', 'Dell', 55000, 20),
+(2, 'Smartphone', 'Electronics', 'Samsung', 25000, 35),
+(3, 'Headphones', 'Electronics', 'Boat', 1500, 100),
+(4, 'Smart Watch', 'Electronics', 'Apple', 12000, 15),
+(5, 'Keyboard', 'Electronics', 'Logitech', 2000, 50),
+(6, 'Mouse', 'Electronics', 'HP', 800, 75),
+(7, 'Monitor', 'Electronics', 'LG', 15000, 25),
+(8, 'Tablet', 'Electronics', 'Samsung', 18000, 30),
+(9, 'Power Bank', 'Electronics', 'MI', 1200, 60),
+(10, 'Speaker', 'Electronics', 'JBL', 3500, 40),
+
+(11, 'T-Shirt', 'Clothing', 'Puma', 800, 100),
+(12, 'Jeans', 'Clothing', 'Levis', 2000, 60),
+(13, 'Shirt', 'Clothing', 'Peter England', 1200, 80),
+(14, 'Jacket', 'Clothing', 'Nike', 3500, 30),
+(15, 'Sneakers', 'Footwear', 'Adidas', 4500, 25),
+(16, 'Running Shoes', 'Footwear', 'Nike', 5000, 35),
+(17, 'Sandals', 'Footwear', 'Bata', 900, 70),
+(18, 'Formal Shoes', 'Footwear', 'Bata', 2500, 40),
+(19, 'Watch', 'Accessories', 'Titan', 3000, 45),
+(20, 'Sunglasses', 'Accessories', 'RayBan', 5000, 20),
+
+(21, 'Backpack', 'Accessories', 'Wildcraft', 1800, 50),
+(22, 'Wallet', 'Accessories', 'Fastrack', 700, 65),
+(23, 'Handbag', 'Accessories', 'Lavie', 2200, 35),
+(24, 'Belt', 'Accessories', 'Woodland', 600, 80),
+(25, 'Perfume', 'Beauty', 'Fogg', 500, 100),
+(26, 'Face Wash', 'Beauty', 'Nivea', 250, 120),
+(27, 'Shampoo', 'Beauty', 'Dove', 350, 90),
+(28, 'Moisturizer', 'Beauty', 'Nivea', 450, 75),
+(29, 'Lipstick', 'Beauty', 'Lakme', 600, 50),
+(30, 'Hair Dryer', 'Beauty', 'Philips', 1800, 30),
+
+(31, 'Mixer Grinder', 'Home Appliances', 'Preethi', 3500, 25),
+(32, 'Electric Kettle', 'Home Appliances', 'Prestige', 1200, 40),
+(33, 'Rice Cooker', 'Home Appliances', 'Panasonic', 2500, 30),
+(34, 'Iron Box', 'Home Appliances', 'Philips', 1500, 35),
+(35, 'Ceiling Fan', 'Home Appliances', 'Crompton', 2800, 20),
+(36, 'Bedsheet', 'Home Decor', 'DDecor', 1200, 50),
+(37, 'Pillow', 'Home Decor', 'Sleepwell', 700, 60),
+(38, 'Curtains', 'Home Decor', 'DDecor', 1800, 35),
+(39, 'Wall Clock', 'Home Decor', 'Ajanta', 900, 40),
+(40, 'Table Lamp', 'Home Decor', 'Philips', 1500, 25),
+
+(41, 'Office Chair', 'Furniture', 'Green Soul', 7500, 15),
+(42, 'Study Table', 'Furniture', 'Nilkamal', 5500, 20),
+(43, 'Bookshelf', 'Furniture', 'Ikea', 4000, 18),
+(44, 'Water Bottle', 'Accessories', 'Milton', 500, 100),
+(45, 'Lunch Box', 'Accessories', 'Cello', 650, 80),
+(46, 'Football', 'Sports', 'Nivia', 900, 45),
+(47, 'Cricket Bat', 'Sports', 'MRF', 2500, 25),
+(48, 'Yoga Mat', 'Sports', 'Boldfit', 1000, 50),
+(49, 'Dumbbells', 'Sports', 'Kore', 1500, 30),
+(50, 'Badminton Racket', 'Sports', 'Yonex', 2200, 20);
+SELECT COUNT(*) AS total_products
+FROM products;
+
+INSERT INTO orders
+(order_id, customer_id, order_date, status, payment_method, shipping_city)
+VALUES
+(1, 1, '2025-01-05', 'Delivered', 'UPI', 'Chennai'),
+(2, 2, '2025-01-08', 'Delivered', 'Credit Card', 'Bangalore'),
+(3, 3, '2025-01-12', 'Shipped', 'Debit Card', 'Coimbatore'),
+(4, 4, '2025-01-15', 'Cancelled', 'UPI', 'Hyderabad'),
+(5, 5, '2025-01-20', 'Delivered', 'Cash', 'Chennai'),
+(6, 6, '2025-02-02', 'Delivered', 'UPI', 'Madurai'),
+(7, 7, '2025-02-05', 'Pending', 'Credit Card', 'Salem'),
+(8, 8, '2025-02-10', 'Delivered', 'Debit Card', 'Bangalore'),
+(9, 9, '2025-02-14', 'Shipped', 'Net Banking', 'Trichy'),
+(10, 10, '2025-02-18', 'Delivered', 'UPI', 'Chennai'),
+(11, 11, '2025-02-22', 'Cancelled', 'Cash', 'Hyderabad'),
+(12, 12, '2025-03-01', 'Delivered', 'Credit Card', 'Coimbatore'),
+(13, 13, '2025-03-05', 'Delivered', 'UPI', 'Madurai'),
+(14, 14, '2025-03-10', 'Pending', 'Debit Card', 'Salem'),
+(15, 15, '2025-03-15', 'Delivered', 'Cash', 'Trichy'),
+(16, 16, '2025-03-20', 'Shipped', 'UPI', 'Chennai'),
+(17, 17, '2025-03-25', 'Delivered', 'Credit Card', 'Bangalore'),
+(18, 18, '2025-04-02', 'Delivered', 'Net Banking', 'Hyderabad'),
+(19, 19, '2025-04-07', 'Cancelled', 'UPI', 'Coimbatore'),
+(20, 20, '2025-04-12', 'Delivered', 'Debit Card', 'Madurai'),
+(21, 21, '2025-04-17', 'Delivered', 'Cash', 'Chennai'),
+(22, 22, '2025-04-22', 'Pending', 'UPI', 'Bangalore'),
+(23, 23, '2025-04-27', 'Shipped', 'Credit Card', 'Coimbatore'),
+(24, 24, '2025-05-02', 'Delivered', 'Debit Card', 'Hyderabad'),
+(25, 25, '2025-05-07', 'Delivered', 'UPI', 'Madurai'),
+(26, 26, '2025-05-12', 'Cancelled', 'Cash', 'Salem'),
+(27, 27, '2025-05-17', 'Delivered', 'Credit Card', 'Trichy'),
+(28, 28, '2025-05-22', 'Shipped', 'Net Banking', 'Chennai'),
+(29, 29, '2025-05-27', 'Delivered', 'UPI', 'Bangalore'),
+(30, 30, '2025-06-01', 'Delivered', 'Debit Card', 'Coimbatore'),
+(31, 31, '2025-06-05', 'Pending', 'Cash', 'Hyderabad'),
+(32, 32, '2025-06-10', 'Delivered', 'UPI', 'Madurai'),
+(33, 33, '2025-06-15', 'Shipped', 'Credit Card', 'Salem'),
+(34, 34, '2025-06-20', 'Delivered', 'Debit Card', 'Trichy'),
+(35, 35, '2025-06-25', 'Cancelled', 'UPI', 'Chennai'),
+(36, 36, '2025-07-01', 'Delivered', 'Cash', 'Bangalore'),
+(37, 37, '2025-07-06', 'Delivered', 'Credit Card', 'Coimbatore'),
+(38, 38, '2025-07-11', 'Pending', 'Net Banking', 'Hyderabad'),
+(39, 39, '2025-07-16', 'Shipped', 'UPI', 'Madurai'),
+(40, 40, '2025-07-21', 'Delivered', 'Debit Card', 'Salem'),
+(41, 1, '2025-07-26', 'Delivered', 'Credit Card', 'Chennai'),
+(42, 2, '2025-08-01', 'Cancelled', 'Cash', 'Bangalore'),
+(43, 3, '2025-08-06', 'Delivered', 'UPI', 'Coimbatore'),
+(44, 4, '2025-08-11', 'Shipped', 'Debit Card', 'Hyderabad'),
+(45, 5, '2025-08-16', 'Delivered', 'Net Banking', 'Chennai'),
+(46, 6, '2025-08-21', 'Pending', 'UPI', 'Madurai'),
+(47, 7, '2025-08-26', 'Delivered', 'Cash', 'Salem'),
+(48, 8, '2025-09-01', 'Delivered', 'Credit Card', 'Bangalore'),
+(49, 9, '2025-09-06', 'Shipped', 'UPI', 'Trichy'),
+(50, 10, '2025-09-11', 'Delivered', 'Debit Card', 'Chennai'),
+(51, 11, '2025-09-16', 'Pending', 'Cash', 'Hyderabad'),
+(52, 12, '2025-09-21', 'Delivered', 'UPI', 'Coimbatore'),
+(53, 13, '2025-09-26', 'Cancelled', 'Credit Card', 'Madurai'),
+(54, 14, '2025-10-01', 'Delivered', 'Debit Card', 'Salem'),
+(55, 15, '2025-10-06', 'Shipped', 'Net Banking', 'Trichy'),
+(56, 16, '2025-10-11', 'Delivered', 'UPI', 'Chennai'),
+(57, 17, '2025-10-16', 'Delivered', 'Cash', 'Bangalore'),
+(58, 18, '2025-10-21', 'Pending', 'Credit Card', 'Hyderabad'),
+(59, 19, '2025-10-26', 'Delivered', 'UPI', 'Coimbatore'),
+(60, 20, '2025-11-01', 'Shipped', 'Debit Card', 'Madurai'),
+(61, 21, '2025-11-06', 'Delivered', 'Cash', 'Chennai'),
+(62, 22, '2025-11-11', 'Delivered', 'UPI', 'Bangalore'),
+(63, 23, '2025-11-16', 'Cancelled', 'Credit Card', 'Coimbatore'),
+(64, 24, '2025-11-21', 'Delivered', 'Debit Card', 'Hyderabad'),
+(65, 25, '2025-11-26', 'Pending', 'Net Banking', 'Madurai'),
+(66, 26, '2025-12-01', 'Delivered', 'UPI', 'Salem'),
+(67, 27, '2025-12-06', 'Shipped', 'Cash', 'Trichy'),
+(68, 28, '2025-12-11', 'Delivered', 'Credit Card', 'Chennai'),
+(69, 29, '2025-12-16', 'Delivered', 'UPI', 'Bangalore'),
+(70, 30, '2025-12-21', 'Cancelled', 'Debit Card', 'Coimbatore');
+SELECT COUNT(*) AS total_orders
+FROM orders;
+
+INSERT INTO order_items
+(order_item_id, order_id, product_id, quantity, unit_price, discount)
+VALUES
+(1,1,1,1,55000,5),
+(2,1,3,2,1500,0),
+(3,2,2,1,25000,10),
+(4,3,5,2,2000,5),
+(5,4,10,1,3500,0),
+(6,5,11,3,800,10),
+(7,6,12,1,2000,5),
+(8,7,15,1,4500,0),
+(9,8,4,1,12000,10),
+(10,9,8,2,18000,5),
+(11,10,6,2,800,0),
+(12,11,13,1,1200,5),
+(13,12,7,1,15000,10),
+(14,13,20,1,5000,0),
+(15,14,16,2,5000,5),
+(16,15,21,1,1800,0),
+(17,16,22,2,700,10),
+(18,17,23,1,2200,5),
+(19,18,25,3,500,0),
+(20,19,26,2,250,5),
+(21,20,27,1,350,10),
+(22,21,28,2,450,0),
+(23,22,29,1,600,5),
+(24,23,30,1,1800,10),
+(25,24,31,1,3500,5),
+(26,25,32,2,1200,0),
+(27,26,33,1,2500,10),
+(28,27,34,1,1500,5),
+(29,28,35,2,2800,0),
+(30,29,36,1,1200,5),
+(31,30,37,2,700,10),
+(32,31,38,1,1800,0),
+(33,32,39,1,900,5),
+(34,33,40,2,1500,10),
+(35,34,41,1,7500,0),
+(36,35,42,1,5500,5),
+(37,36,43,2,4000,10),
+(38,37,44,3,500,0),
+(39,38,45,2,650,5),
+(40,39,46,1,900,10),
+(41,40,47,1,2500,0),
+(42,41,48,2,1000,5),
+(43,42,49,1,1500,10),
+(44,43,50,1,2200,0),
+(45,44,1,1,55000,10),
+(46,45,2,2,25000,5),
+(47,46,3,3,1500,0),
+(48,47,4,1,12000,5),
+(49,48,5,2,2000,10),
+(50,49,6,1,800,0),
+(51,50,7,1,15000,5),
+(52,51,8,2,18000,10),
+(53,52,9,2,1200,0),
+(54,53,10,1,3500,5),
+(55,54,11,2,800,10),
+(56,55,12,1,2000,0),
+(57,56,13,2,1200,5),
+(58,57,14,1,3500,10),
+(59,58,15,2,4500,0),
+(60,59,16,1,5000,5),
+(61,60,17,3,900,10),
+(62,61,18,1,2500,0),
+(63,62,19,2,3000,5),
+(64,63,20,1,5000,10),
+(65,64,21,2,1800,0),
+(66,65,22,1,700,5),
+(67,66,23,1,2200,10),
+(68,67,24,2,600,0),
+(69,68,25,2,500,5),
+(70,69,26,3,250,10),
+(71,70,27,1,350,0),
+(72,1,28,2,450,5),
+(73,2,29,1,600,10),
+(74,3,30,1,1800,0),
+(75,4,31,2,3500,5),
+(76,5,32,1,1200,10),
+(77,6,33,2,2500,0),
+(78,7,34,1,1500,5),
+(79,8,35,1,2800,10),
+(80,9,36,2,1200,0);
